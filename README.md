@@ -24,6 +24,18 @@ Renders land in `out/`. Pinned: Remotion 4.0.506 (`remotion`, `@remotion/cli`,
 `@remotion/media`, `@remotion/fonts`, `@remotion/captions`,
 `@remotion/transitions`), React 19.2.3.
 
+## Check a missing recording
+
+Run `node scripts/check-inputs.mjs teaser` or `node scripts/check-inputs.mjs showcase` to list missing or empty recordings, images and audio used directly by the original cut. The check reads local files and leaves them untouched. Compare any listed path with the reviewed commit before restoring a copy. It does not check dynamic font paths, later recuts or media quality.
+
+For a quick look at the opening four seconds, choose a new output filename and run the following command.
+
+```sh
+npx remotion render MediaStudioTeaser out/intro-review.mp4 --frames=0-119 --codec=h264
+```
+
+Check the full edit, sound and caption timings before publishing. A short render only covers the selected frames.
+
 ## Structure
 
 | Path | Role |
